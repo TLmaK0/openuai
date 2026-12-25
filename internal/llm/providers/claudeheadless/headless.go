@@ -138,11 +138,12 @@ type invocation struct {
 // model backend rather than a second agent: openuai keeps its loop, its tools
 // and its permission prompts, and only the tokens come from here.
 //
-// --restricted is not about tools here, since there are none. It is what stops
-// the run reading the working directory's settings: without it a -p session
-// runs that directory's hooks and connects its MCP servers with no trust
-// prompt, and the working directory belongs to whatever openuai was started
-// in.
+// --setting-sources user is not about tools here, since there are none. It is
+// what stops the run reading the working directory's settings: loading only the
+// user source leaves the project and local sources out, so a -p session does
+// not run that directory's hooks, and the working directory belongs to whatever
+// openuai was started in. (It replaces the old --restricted flag, which newer
+// agent versions no longer accept.)
 //
 // --bare is added only with an API key. It also skips host configuration, but
 // it never reads OAuth credentials or the keychain, so on the prior-login path
@@ -155,7 +156,7 @@ func (in invocation) args() []string {
 		// api_retry events this plugin reports errors from.
 		"--verbose",
 		"--tools", "",
-		"--restricted",
+		"--setting-sources", "user",
 		"--strict-mcp-config",
 	}
 	if len(in.images) > 0 {

@@ -147,7 +147,7 @@ func TestRunPassesTheBackendFlagsToARealProcess(t *testing.T) {
 
 	got, stdin := splitEcho(out.Text)
 	for _, want := range []string{"-p", "--output-format", "stream-json", "--verbose",
-		"--restricted", "--strict-mcp-config", "--model", "opus", "--system-prompt"} {
+		"--setting-sources", "user", "--strict-mcp-config", "--model", "opus", "--system-prompt"} {
 		if !contains(got, want) {
 			t.Errorf("the child did not receive %q; it got %q", want, got)
 		}

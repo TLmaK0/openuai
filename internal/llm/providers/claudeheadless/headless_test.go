@@ -37,13 +37,14 @@ func TestRegisteredDescriptorCarriesTheChosenName(t *testing.T) {
 }
 
 // --tools "" is what makes this a model backend rather than a second agent,
-// and --restricted is what stops the run reading the working directory's
-// settings. Both are load-bearing, so their absence is a test failure.
+// and --setting-sources user is what stops the run reading the working
+// directory's settings. Both are load-bearing, so their absence is a test
+// failure.
 func TestArgsLeaveTheAgentNoToolsAndNoHostSettings(t *testing.T) {
 	args := invocation{model: "opus", system: "sys", prompt: "hi"}.args()
 	joined := strings.Join(args, " ")
 
-	for _, want := range []string{"-p", "--output-format stream-json", "--verbose", "--restricted", "--strict-mcp-config"} {
+	for _, want := range []string{"-p", "--output-format stream-json", "--verbose", "--setting-sources user", "--strict-mcp-config"} {
 		if !strings.Contains(joined, want) {
 			t.Errorf("args are missing %q: %v", want, args)
 		}
